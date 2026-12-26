@@ -1,0 +1,17 @@
+B1 16 514 lift none 0 ok 2.756512985950269
+B1 16 514 structured strong None resource_skip None
+Traceback (most recent call last):
+  File "/workspace/scratch/ba94e614c877/BA_unified/compare_unified.py", line 47, in worker
+    out=assess(ctx,c,cc,a.pt,a.slabs,rec,a.steps,2. if b==5 and c.name!='structured' and rec=='strong' else 1.,a.max_local)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/ba94e614c877/BA_unified/framework.py", line 101, in assess
+    if r*pt>max_local and recovery=='strong':raise ResourceWarning('local space-time coefficient limit')
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ResourceWarning: local space-time coefficient limit
+B1 16 514 structured galerkin 281 ok 8.912185530072988e-07
+B1 16 514 single strong 7 ok 0.00010166614035805852
+B1 16 514 repeated strong 12 ok 1.3010414111746145e-08
+B1 16 514 repeated galerkin 12 ok 8.913032946919164e-07
+B1 16 514 repeated strong 7 ok 4.4723358546292406e-05
+B1 16 514 repeated strong 12 ok 1.3010414111746145e-08
+job complete 1 16 514 9.228174577000004

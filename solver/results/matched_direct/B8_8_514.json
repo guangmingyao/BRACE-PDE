@@ -1,0 +1,1 @@
+{"benchmark": "B8", "d": 8, "seed": 514, "method": "trace-only-Gaussian", "rank": NaN, "validation": 8192, "time_nodes": 98, "relative_rms": 1.85754159348699e-15, "sample_ref_norm": 1.4556641659491143, "setup_and_query_or_recovery_wall": 0.40593037300004653, "setup_wall": 0.3171922630001518, "cpu": 0.40588395899999985, "status": "ok"}

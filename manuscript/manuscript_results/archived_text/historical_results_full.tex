@@ -1,0 +1,94 @@
+\section{Earlier four-way comparisons and operator-action diagnostics}\label{sec:hd-results}
+\subsection{Experimental protocol and error measures}
+The relative space--time RMS error is defined in \eqref{eq:hd-rms}.
+This differs from the energy-error metric of Section~\ref{sec:verify}. Correction-relative, initial and sampled lateral errors are retained separately. The reference is used only for evaluation except in the explicitly identified projection and reference-action diagnostics. The initial four-way study uses $p_s=7$, $N_s=1024$, $p_t=6$, 16 slabs, 512 CN steps, OA cap 12 and $h_x=2\times10^{-5}$. Seeds are 42, 142, 242; seed 42 uses 512 spatial and 100 temporal validation nodes, and the other two use 2048 and 128. The following FD and high-dimensional studies retain the benchmark definitions. The uploaded reporting snapshot contains 106 main experiment records (102 successful and four numerical divergences) and 54 separate diagnostic records. This historical snapshot predates the B6--B9 extensions and contains no completed 100D experiment; the final comparisons in Section~\ref{sec:highdim} are separate studies.
+
+\subsection{Controlled comparison of spatial spaces and recovery}
+Table~\ref{tab:baseline8-new} and Figure~\ref{fig:baseline8-new} report the refined 8D comparison. All three B replicates reach $10^{-5}$ or better for heat, forced reaction--diffusion and correlated diffusion. On the nonseparable case the structured basis is inadequate: D decreases the median error from $0.3323$ to $0.006169$ (about 54-fold) while reducing the rank from 141 to 42. On this same problem, the median setup-and-recovery times are 2.829 and 0.535 s and sampled peak RSS values are 239.5 and 119.0 MiB, respectively. Neither basis dominates across problems. The Galerkin and residual methods use different temporal approximation orders, so the comparison does not isolate the effect of the residual objective from that of temporal order. The two catastrophic C failures are retained explicitly rather than treated as accurate solutions or hidden by a median.
+\begin{table}[htbp]\centering\small
+\caption{Refined 8D relative RMS errors: medians over successful runs. All entries have three successful seeds except marked C entries (two of three); their failed errors are $2.105\times10^{39}$ for correlated diffusion and $5.785\times10^{16}$ for nonseparable reaction--diffusion.}\label{tab:baseline8-new}
+\input{sections/table_baseline.tex}
+\end{table}
+\begin{figure}[htbp]\centering
+\includegraphics[width=.93\linewidth]{manuscript_results/figures/F01_baseline8.pdf}
+\caption{Refined 8D comparison of four configurations. Incomplete success counts are marked; a successful-run median is not evidence of robustness for the failed configurations.}\label{fig:baseline8-new}
+\end{figure}
+
+
+\subsection{Spatial approximation capability}
+To determine whether the approximately $10^{-3}$--$10^{-2}$ nonseparable errors arise from inadequate representation, project the reference solution at each validation time into the sampled value space. This is a best sampled approximation diagnostic (not an out-of-sample prediction and not a PDE solve). The reference is fitted on the validation points themselves. Table~\ref{tab:proj8-new} shows that the combined rank-42 space has errors from $3.23\times10^{-7}$ to $5.98\times10^{-7}$, much below the structured-space errors near $0.29$. Thus the combined space already provides a useful representation on these samples.
+\begin{table}[htbp]\centering\small
+\caption{8D nonseparable best sampled spatial projection; the exact solution is used only in this diagnostic.}\label{tab:proj8-new}
+\input{sections/table_projection.tex}
+\end{table}
+\begin{figure}[htbp]\centering
+\includegraphics[width=.84\linewidth]{manuscript_results/figures/F02_projection8.pdf}
+\caption{Best sampled projection errors for the four spatial dictionaries.}\label{fig:proj8-new}
+\end{figure}
+
+\subsection{Operator evaluation and temporal refinement}
+For a fixed combined basis, a second diagnostic reconstructs its sampled values in the union of the structured and hidden manufactured modal spaces, applies the analytical modal operator to that reconstruction, and substitutes the resulting reference operator matrix only in the time-slab recovery. This is an oracle-assisted diagnostic, not a deployable solver, and its reference operator is a reconstruction rather than an independently certified exact derivative. With eight temporal degrees and 32 slabs the median original-action error is $4.890\times10^{-3}$ and the reference-action error is $5.655\times10^{-7}$. The latter lies close to the projection error $5.437\times10^{-7}$. Figure~\ref{fig:operator-control-new} separates temporal approximation from the sensitivity to numerical operator actions. Increasing temporal resolution alone does not remove the original operator error plateau.
+\begin{figure}[htbp]\centering
+\includegraphics[width=.92\linewidth]{manuscript_results/figures/F04_operator_control.pdf}
+\caption{Fixed-spatial-basis operator-control diagnostic for the nonseparable 8D case. Reference actions use manufactured modal information and are not used in the practical solver.}\label{fig:operator-control-new}
+\end{figure}
+
+
+\subsection{Finite-difference sensitivity and Galerkin stability}
+For a practical solver we vary only the nominal SI finite-difference step, using $p_t=8$, 32 slabs, OA cap 12, $N_s=1024$, 2048 validation points and 128 temporal validation nodes. The FD step experiment rebuilds the union using the same rule. In the implementation the spatial value matrices and the rank-selection transformations are independent of the FD step in exact arithmetic; only the operator-action matrices depend on it. The separate reference-action experiment explicitly holds the assembled value matrix fixed. Table~\ref{tab:fd8-new} and Figure~\ref{fig:fd8-new} show a reproducible U-shaped response. At $h_x=10^{-3}$ the three solution errors are approximately $(3.10,2.98,3.46)\times10^{-6}$. This is the best tested solution-error step for each seed. The smallest relative reference-matrix discrepancy instead occurs at $3\times10^{-3}$, consistent with the coefficient-weighted perturbation analysis of Section~\ref{sec:operator-perturbation}. The reference matrix is used to measure the discrepancy, not for the numerical recovery in this FD sweep. An independent implementation reproduces the three improved nonseparable solutions with errors between $2.95\times10^{-6}$ and $3.46\times10^{-6}$.
+\begin{table}[htbp]\centering\small
+\caption{Nonseparable 8D FD sensitivity: relative solution errors across three seeds.}\label{tab:fd8-new}
+\input{sections/table_fd.tex}
+\end{table}
+\begin{figure}[htbp]\centering
+\begin{minipage}{.49\linewidth}\centering\includegraphics[width=\linewidth]{manuscript_results/figures/F03_fd_solution_error.pdf}\end{minipage}\hfill
+\begin{minipage}{.49\linewidth}\centering\includegraphics[width=\linewidth]{manuscript_results/figures/F03b_fd_operator_error.pdf}\end{minipage}
+\caption{Historical 8D nonseparable FD sweep: relative solution error (left) and weighted discrepancy against the diagnostic reference action (right). Their minimizers need not coincide.}\label{fig:fd8-new}\label{fig:fd-op-new}
+\end{figure}
+The same step is not uniformly beneficial for other problems: at $p_t=8$ and 32 slabs, increasing $h_x$ from $2\times10^{-5}$ to $10^{-3}$ changes D's median heat error from $2.283\times10^{-5}$ to $3.499\times10^{-5}$, correlated error from $1.158\times10^{-7}$ to $8.825\times10^{-7}$, and reaction error from $1.322\times10^{-2}$ to $1.293\times10^{-2}$. A parameter-selection rule independent of the reference solution remains open.
+
+The two failed C experiments are repeated at the original step and at $10^{-3}$ with their original temporal settings. Table~\ref{tab:stability-new} gives the measured minimum real eigenvalue and CN spectral radius. The larger step restores positive real parts of the eigenvalues in these two cases and eliminates the observed divergences. This implicates the operator approximation and basis conditioning, rather than showing that sampled Galerkin recovery is intrinsically unstable. The two FD runs repeat the value-based construction rather than reusing a stored matrix; the design changes operator evaluations, while the value-space construction is independent of the step. The spectral data alone do not certify identical numerical bases or a perturbation norm bound. It is not a nonnormal transient-stability certificate.
+\begin{table}[htbp]\centering\small
+\caption{Sampled Galerkin spectral diagnostics in 8D. The original-step experiments diverge; the larger step completes with finite errors.}\label{tab:stability-new}
+\input{sections/table_stability.tex}
+\end{table}
+
+
+\subsection{High-dimensional accuracy and cost}\label{sec:scaling-new}
+The selected scaling runs use B for heat, reaction and correlated diffusion, and D for the nonseparable benchmark. These selections follow the 8D evidence; the comparison is not a matched-method or matched-accuracy study. All use $p_s=7$. B uses $p_t=6$, 16 slabs; D uses $p_t=8$, 32 slabs, $r_O=12$, and $h_x=10^{-3}$. Spatial training counts are 1024, 2048, 4096 and 4096 for $d=8,16,32,50$ respectively. The selected seed is 42 at every dimension; validation is 2048 spatial points and 128 temporal nodes except the original B runs in 8D, which use 512 and 100. Tables~\ref{tab:scaling-new}--\ref{tab:replication-new} distinguish the single-seed scalability runs from replications. The two higher-dimensional reaction errors slightly exceed $10^{-5}$ at the original temporal setting.
+\begin{table}[htbp]\centering\small
+\caption{Selected relative RMS errors at seed 42. No 100D data are available in this snapshot.}\label{tab:scaling-new}
+\input{sections/table_scaling.tex}
+\end{table}
+\begin{figure}[htbp]\centering
+\includegraphics[width=.94\linewidth]{manuscript_results/figures/F05_accuracy_scaling.pdf}
+\caption{Selected scaling errors at seed 42. Different PDEs use different basis choices and temporal settings. The horizontal axis is dimension, not a refinement parameter.}\label{fig:accuracy-scaling-new}
+\end{figure}
+\begin{table}[htbp]\centering\small
+\caption{Independent-seed validation in 8D and 16D: median and maximum error over seeds 42, 142 and 242.}\label{tab:replication-new}
+\input{sections/table_replication.tex}
+\end{table}
+
+The decreasing heat error is not a convergence rate in $d$. For a mode with a bounded number of nonunit indices, $\lambda_m=\pi^2/4+(\pi^2/4)\sum_{k_i\ne1}a_i(k_i^2-1)=\pi^2/4+O(d^{-1})$ because the diffusion weights are normalized. The spatial modes belong to $\mathcal W_7$, while the decreasing range of decay rates reduces temporal polynomial approximation difficulty. For instance, a degree-six local Taylor bound for $e^{-\lambda t}$ includes $(\lambda h_t)^7/7!$. The actual least-squares error is not given by this Taylor bound. Dimension-normalized diffusion also has no dimension-uniform ellipticity lower bound. These facts preclude an inference of general dimension-independent accuracy. Near-roundoff errors in the correlated test similarly reflect a favorable spatial dictionary and simple temporal factors.
+
+At 32D, keeping $p_t=6$ and the spatial setting fixed while increasing the reaction time slabs from 16 to 32 reduces the error from $1.133\times10^{-5}$ to $2.109\times10^{-7}$, about 53.7-fold. Measured setup-and-recovery time changes from 52.93 to 53.27 s and sampled peak RSS from 2272.8 to 2274.6 MiB. This single-seed experiment supports the temporal-error interpretation and is reported separately from the fixed-setting scaling series.
+
+\begin{table}[htbp]\centering\small
+\caption{Selected seed-42 cost and error accounting. Times exclude shared setup/validation and process overhead; memory is sampled peak process RSS. These are different PDEs, not matched-method speedups.}\label{tab:cost-new}
+\input{sections/table_cost.tex}
+\end{table}
+The structured rank grows from 141 to 876, with 846 to 5256 local unknowns. The nonseparable D runs retain 42 spatial functions and 336 local unknowns at all four dimensions. Figures~\ref{fig:cost-new} and \ref{fig:rank-new} quantify the associated memory and system-size trends. At 50D, the structured runs use approximately 5.1 GiB sampled peak RSS, whereas D uses 357 MiB. The initial structured attempts stopped at a 3 GiB worker ceiling (reported in the experiment log, not retained as separate final rows in this archive); raising the ceiling to 16 GiB permitted the final runs. This is a resource constraint, not numerical divergence. D's 50D setup-and-recovery cost is 196.34 s, of which 178.35 s is source construction and 17.74 s operator construction; the actual recovery is 0.25 s. The basis is compact, but its construction is not cheap. Provider requests rise from 2.92 million at 8D to 34.09 million at 50D for D; these count repeated prescribed-data locations, not unique collocation points or floating-point operations.
+\begin{figure}[htbp]\centering
+\begin{minipage}{.49\linewidth}\centering\includegraphics[width=\linewidth]{manuscript_results/figures/F06_time_scaling.pdf}\end{minipage}\hfill
+\begin{minipage}{.49\linewidth}\centering\includegraphics[width=\linewidth]{manuscript_results/figures/F07_memory_scaling.pdf}\end{minipage}
+\caption{Selected seed-42 setup/recovery time (left) and sampled peak memory (right). The basis construction cost is included; comparisons across PDEs are descriptive.}\label{fig:cost-new}
+\end{figure}
+\begin{figure}[htbp]\centering
+\begin{minipage}{.49\linewidth}\centering\includegraphics[width=\linewidth]{manuscript_results/figures/F08_rank_scaling.pdf}\end{minipage}\hfill
+\begin{minipage}{.49\linewidth}\centering\includegraphics[width=\linewidth]{manuscript_results/figures/F08b_unknowns_scaling.pdf}\end{minipage}
+\caption{Realized spatial rank (left) and local coefficient count (right) in the selected scaling runs.}\label{fig:rank-new}
+\end{figure}
+
+
+\subsection{Nonsmooth data and limitations}
+At 8D all four configurations give approximately $7.49\times10^{-3}$ median relative RMS error for the nonsmooth initial condition, indicating a limitation not removed by changing recovery. Initial projection and Fourier reference truncation must be investigated before claiming high accuracy for nonsmooth solutions. The relative training-residual normalization by the forcing norm is not meaningful for the zero-forcing problem; absolute residuals and initial errors should be inspected instead. No refined nonsmooth scalability or financial-option pricing experiment is asserted here. Additional matched-cost comparisons against established high-dimensional discretizations, fixed-problem refinement studies, and independent verification at 32D and 50D remain necessary.

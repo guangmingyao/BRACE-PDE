@@ -1,0 +1,6 @@
+{'d': 8, 'order': 32, 'time_order': 96, 'reference_norm': np.float64(1.4553270682241621), 'correction_norm': np.float64(0.8456298920223434), 'lift_relative': np.float64(0.5810583136162023)}
+{'d': 8, 'order': 48, 'time_order': 96, 'reference_norm': np.float64(1.45532706822416), 'correction_norm': np.float64(0.8456298920223423), 'lift_relative': np.float64(0.5810583136162024)}
+{'d': 32, 'order': 32, 'time_order': 96, 'reference_norm': np.float64(5.086736189030496), 'correction_norm': np.float64(1.7915401993626168), 'lift_relative': np.float64(0.3521983709762771)}
+{'d': 32, 'order': 48, 'time_order': 96, 'reference_norm': np.float64(5.086736189030469), 'correction_norm': np.float64(1.7915401993626072), 'lift_relative': np.float64(0.35219837097627715)}
+{'d': 100, 'order': 32, 'time_order': 96, 'reference_norm': np.float64(289.12290566953516), 'correction_norm': np.float64(18.713447716884904), 'lift_relative': np.float64(0.0647248881009594)}
+{'d': 100, 'order': 48, 'time_order': 96, 'reference_norm': np.float64(289.1229056695304), 'correction_norm': np.float64(18.7134477168846), 'lift_relative': np.float64(0.06472488810095942)}

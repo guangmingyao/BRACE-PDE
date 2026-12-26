@@ -1,0 +1,1 @@
+{"benchmark": "B6", "d": 8, "seed": 414, "method": "direct-factor-semigroup", "rank": NaN, "validation": 8192, "time_nodes": 98, "relative_rms": 4.230841444707589e-12, "sample_ref_norm": 0.5129775556669611, "setup_and_query_or_recovery_wall": 2.966849678000017, "setup_wall": 2.79035203300009, "cpu": 2.9523406119999995, "status": "ok"}

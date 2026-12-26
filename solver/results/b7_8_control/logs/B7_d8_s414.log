@@ -1,0 +1,8 @@
+B7 8 414 lift none 0 ok 1.0
+B7 8 414 structured strong 141 ok 0.5974762736794691
+B7 8 414 single strong 32 ok 1.1809105374402265e-09
+B7 8 414 repeated strong 32 ok 1.362029280295178e-09
+B7 8 414 repeated galerkin 32 ok 1.8879772639522457e-07
+B7 8 414 repeated strong 41 ok 1.180891684766934e-09
+B7 8 414 many-single strong 32 ok 1.1810045546514347e-09
+job complete 7 8 414 23.465857589999814

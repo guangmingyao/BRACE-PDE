@@ -1,0 +1,401 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,graphicx,tikz,pgfplots,xcolor}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{colormaps}
+\definecolor{navy}{HTML}{173C59}
+\definecolor{teal}{HTML}{166F71}
+\definecolor{orange}{HTML}{A44729}
+\definecolor{pale}{HTML}{EFF5F8}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Lop}{\mathcal L}
+\newcommand{\Dop}{\mathcal D}
+\newcommand{\Bop}{\mathcal B}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\Sig}{\Sigma}
+\begin{document}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  font=\small, >=Latex,
+  component/.style={draw=black!65, rounded corners=2pt,
+    text width=5.35cm, minimum height=2.7cm, align=center,
+    inner sep=7pt, fill=black!2},
+  endpoint/.style={draw=black!80, rounded corners=2pt,
+    text width=11.35cm, align=center, inner sep=8pt,
+    fill=black!4},
+  link/.style={->,semithick,draw=black!75}
+]
+\node[endpoint] (pde) at (0,0) {
+  \textbf{Parabolic initial--boundary value problem}\\[3pt]
+  $\mathcal D u=f,\qquad u(0,\cdot)=u_0,\qquad u|_{\Sigma}=g$};
+\node[component] (lift) at (-3.04,-2.65) {
+  \textbf{Boundary lifting}\\[4pt]
+  $u=G+w$\\[4pt]
+  \footnotesize Separates prescribed data from the unknown correction.};
+\node[component] (mask) at (3.04,-2.65) {
+  \textbf{Constrained dictionary}\\[4pt]
+  $w_h=t\chi(x)\displaystyle\sum_{j=1}^{M}a_j\phi_j(t,x)$\\[4pt]
+  \footnotesize Enforces homogeneous initial and lateral traces by construction.};
+\node[component] (sample) at (-3.04,-5.65) {
+  \textbf{Scattered collocation}\\[4pt]
+  $z_i=(t_i,x_i),\quad i=1,\ldots,N$\\[4pt]
+  \footnotesize Removes the requirement of full tensor-product point allocation.};
+\node[component] (space) at (3.04,-5.65) {
+  \textbf{Compact approximation space}\\[4pt]
+  $\boldsymbol a\in\mathbb R^M$\\[4pt]
+  \footnotesize A compact dictionary can exploit regularity and low-order interactions.};
+\node[endpoint] (fit) at (0,-8.45) {
+  \textbf{Space--time residual minimization}\\[4pt]
+  $\displaystyle\min_{\boldsymbol a\in\mathbb R^M}
+  \sum_{i=1}^{N}\omega_i\left|f(z_i)-\mathcal D u_h(z_i)\right|^2,
+  \qquad u_h=G+w_h$};
+% The four components are complementary rather than sequential steps.
+\draw[black!45,rounded corners=3pt] (-6.08,-1.12) rectangle (6.08,-7.18);
+\draw[link] (pde.south) -- (0,-1.12);
+\draw[link] (0,-7.18) -- (fit.north);
+\end{tikzpicture}
+\caption{Four complementary components of boundary-aware space--time
+collocation for linear Dirichlet problems. An exact lift together with a
+trace-constrained correction enforces prescribed data without additional
+trace-fitting rows. Scattered point allocation avoids a mandatory tensor grid,
+while a suitably chosen approximation dictionary may reduce the number of
+unknown coefficients. Accuracy and computational savings depend on the
+approximation and sampling stability properties.}
+\label{fig:framework-components}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+
+\resizebox{0.65\linewidth}{!}{%
+\begin{tikzpicture}[
+    >=Latex,
+    font=\small,
+    factor/.style={
+        draw=black!60,
+        rounded corners=2pt,
+        align=center,
+        minimum width=2.7cm,
+        minimum height=0.9cm,
+        inner sep=4pt
+    },
+    result/.style={
+        draw=black,
+        thick,
+        rounded corners=2pt,
+        align=center,
+        minimum width=5.0cm,
+        minimum height=0.8cm,
+        inner sep=4pt
+    },
+    arrow/.style={->,thick}
+]
+
+\node[factor] (phi) at (-3.5,2.2)
+    {$\phi_j(t,x)$\\
+     \scriptsize Unconstrained function};
+
+\node[factor] (time) at (0,2.2)
+    {$t$\\
+     \scriptsize Initial-time factor};
+
+\node[factor] (mask) at (3.5,2.2)
+    {$\chi(x)$\\
+     \scriptsize Spatial mask};
+
+\node at (-1.75,2.2) {$\times$};
+\node at (1.75,2.2) {$\times$};
+
+\node[result] (basis) at (0,0.65)
+    {$v_j(t,x)=t\,\chi(x)\phi_j(t,x)$};
+
+\draw[arrow] (phi.south) -- ++(0,-0.35)
+    -| ([xshift=-1.5cm]basis.north);
+
+\draw[arrow] (time.south) -- (basis.north);
+
+\draw[arrow] (mask.south) -- ++(0,-0.35)
+    -| ([xshift=1.5cm]basis.north);
+
+\node[align=center,font=\scriptsize]
+    (initial) at (-2.0,-0.6)
+    {$v_j(0,x)=0$\\
+     Initial condition};
+
+\node[align=center,font=\scriptsize]
+    (boundary) at (2.0,-0.6)
+    {$v_j(t,\pm1)=0$\\
+     Dirichlet boundary condition};
+
+\draw[arrow] ([xshift=-1.3cm]basis.south)
+    -- (initial.north);
+
+\draw[arrow] ([xshift=1.3cm]basis.south)
+    -- (boundary.north);
+
+\end{tikzpicture}%
+}
+
+\caption{Construction of constrained space--time basis
+functions for homogeneous Dirichlet conditions.
+The temporal factor $t$ enforces the homogeneous
+initial condition, while the spatial mask $\chi(x)$
+enforces the homogeneous boundary condition.
+The boundary values shown correspond to
+$\Omega=(-1,1)$.}
+\label{fig:constrained_basis}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+
+%====================================================
+% PANEL (a): ONE-DIMENSIONAL MASKED BASIS
+%====================================================
+\begin{minipage}[t]{0.32\linewidth}
+\centering
+\textbf{(a) One-dimensional mask}
+
+\vspace{0.12cm}
+
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[font=\small]
+
+\begin{scope}[xscale=3.0,yscale=1.45]
+
+\draw[densely dotted,gray]
+    (-1,-0.05) -- (-1,1.65);
+\draw[densely dotted,gray]
+    (1,-0.05) -- (1,1.65);
+
+\draw[->,thin]
+    (-1.18,0) -- (1.25,0)
+    node[right] {$x$};
+
+\draw[->,thin]
+    (-1.15,-0.05) -- (-1.15,1.75);
+
+\foreach \x/\lab in {-1/-1,0/0,1/1}{
+    \draw (\x,0.025) -- (\x,-0.025);
+    \node[below,font=\scriptsize]
+        at (\x,-0.04) {$\lab$};
+}
+
+% Unconstrained function
+\draw[blue!75!black,thick,dashed,
+      domain=-1:1,samples=100]
+    plot (\x,{1+0.5*\x});
+
+% Constrained function at t=1
+\draw[red!75!black,very thick,
+      domain=-1:1,samples=150]
+    plot (\x,{(1-\x*\x)*(1+0.5*\x)});
+
+\fill[red!75!black] (-1,0) circle (1.3pt);
+\fill[red!75!black] (1,0) circle (1.3pt);
+
+\end{scope}
+
+% Compact legend: two rows
+\draw[blue!75!black,thick,dashed]
+    (-2.9,-0.75) -- (-2.4,-0.75);
+\node[anchor=west,font=\scriptsize]
+    at (-2.3,-0.75)
+    {$\phi_j(x)=1+\frac{x}{2}$};
+
+\draw[red!75!black,very thick]
+    (-2.9,-1.20) -- (-2.4,-1.20);
+\node[anchor=west,font=\scriptsize]
+    at (-2.3,-1.20)
+    {$v_j(1,x)=(1-x^2)\phi_j(x)$};
+
+\end{tikzpicture}%
+}
+\end{minipage}%
+\hfill
+%====================================================
+% PANEL (b): DISK MASK
+%====================================================
+\begin{minipage}[t]{0.32\linewidth}
+\centering
+\textbf{(b) Disk mask}
+
+\vspace{0.12cm}
+
+\begin{tikzpicture}
+\begin{axis}[
+    width=\linewidth,
+    height=4.0cm,
+    view={0}{90},
+    axis equal image,
+    xmin=-1.1, xmax=1.1,
+    ymin=-1.1, ymax=1.1,
+    xlabel={$x_1$},
+    ylabel={$x_2$},
+    colormap/viridis,
+    point meta min=0,
+    point meta max=1,
+    colorbar=false,
+    tick label style={font=\scriptsize},
+    label style={font=\scriptsize},
+    xtick={-1,0,1},
+    ytick={-1,0,1}
+]
+
+\addplot3[
+    surf,
+    shader=interp,
+    domain=0:360,
+    y domain=0:1,
+    samples=61,
+    samples y=25,
+    variable=\theta,
+    variable y=\r
+]
+({\r*cos(\theta)},
+ {\r*sin(\theta)},
+ {1-\r^2});
+
+\end{axis}
+\end{tikzpicture}
+\end{minipage}%
+\hfill
+%====================================================
+% PANEL (c): SQUARE MASK
+%====================================================
+\begin{minipage}[t]{0.32\linewidth}
+\centering
+\textbf{(c) Square mask}
+
+\vspace{0.12cm}
+
+\begin{tikzpicture}
+\begin{axis}[
+    width=\linewidth,
+    height=4.0cm,
+    view={0}{90},
+    axis equal image,
+    xmin=-1.1, xmax=1.1,
+    ymin=-1.1, ymax=1.1,
+    xlabel={$x_1$},
+    ylabel={$x_2$},
+    colormap/viridis,
+    point meta min=0,
+    point meta max=1,
+    colorbar=false,
+    tick label style={font=\scriptsize},
+    label style={font=\scriptsize},
+    xtick={-1,0,1},
+    ytick={-1,0,1}
+]
+
+\addplot3[
+    surf,
+    shader=interp,
+    domain=-1:1,
+    y domain=-1:1,
+    samples=41,
+    samples y=41
+]
+{(1-x^2)*(1-y^2)};
+
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+
+\caption{Examples of spatial masks for homogeneous
+Dirichlet conditions.
+(a) One-dimensional masked basis on $(-1,1)$
+with $\chi(x)=1-x^2$ and $\phi_j(x)=1+x/2$.
+The constrained function vanishes at both endpoints.
+(b) Radial mask $\chi(x)=1-|x|^2$ on the unit disk.
+(c) Product mask
+$\chi(x)=(1-x_1^2)(1-x_2^2)$
+on the square $(-1,1)^2$.
+Both two-dimensional masks vanish on the
+corresponding spatial boundaries.}
+\label{fig:spatial_masks}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth, font=\small]
+ \begin{scope}
+  \fill[pale] (0,0) rectangle (3.25,2.52);
+  \draw[very thick,navy] (0,0) rectangle (3.25,2.52);
+  \draw[dashed,teal] (0,1.05)--(3.25,1.05);
+  \draw[dashed,teal] (1.75,0)--(1.75,2.52);
+  \fill[navy] (1.75,1.05) circle (2.0pt) node[above right] {\(x\)};
+  \foreach \x/\y in {0/1.05,3.25/1.05,1.75/0,1.75/2.52}
+    {\fill[teal] (\x,\y) circle (2.1pt);}
+  \foreach \x/\y in {0/0,0/2.52,3.25/0,3.25/2.52}
+    {\fill[orange] (\x,\y) circle (2.25pt);}
+  \node[navy,anchor=south west,font=\small\bfseries] at (-.05,2.87) {Boundary samples};
+  \node[teal,anchor=west] at (0,-.43) {Face projections};
+  \node[orange,anchor=west] at (0,-.92) {Face intersections};
+ \end{scope}
+ \begin{scope}[xshift=5.35cm]
+  \node[navy,anchor=south west,font=\small\bfseries] at (0,2.87) {Extension at \(x\)};
+  \node[anchor=west,teal] at (0,2.20) {\(\displaystyle P_i h+P_j h\)};
+  \node[anchor=west,orange] at (0,1.49) {\(\displaystyle {}-P_iP_j h\)};
+  \draw[navy] (0,1.14)--(3.23,1.14);
+  \node[anchor=west,navy] at (0,.75) {\(\displaystyle B_{ij}h\)};
+  \node[anchor=west,align=left,text width=4.45cm] at (0,-.14)
+   {The intersection term cancels the trace counted twice on each of the four faces.};
+ \end{scope}
+\end{tikzpicture}
+\caption{Face projections and overlap subtraction. The drawing also
+represents a two-coordinate slice of a higher-dimensional box. In the slice,
+the four face intersections are drawn as corners.}
+\label{fig:faces}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=2.3cm,y=1.45cm,>=Stealth,font=\small]
+ \draw[->,gray] (-1.14,.12)--(1.24,.12) node[right] {\(x\)};
+ \draw[->,gray] (-1.12,.13)--(-1.12,1.58) node[above] {value};
+ \draw[densely dashed,gray] (-1,.12)--(-1,.35);
+ \draw[densely dashed,gray] (1,.12)--(1,.85);
+ \draw[very thick,teal] (-1,.35)--(1,.85);
+ \draw[very thick,navy,domain=-1:1,samples=80]
+   plot (\x,{.6+.25*\x+.65*(1-\x*\x)});
+ \fill[orange] (-1,.35) circle (2pt);
+ \fill[orange] (1,.85) circle (2pt);
+ \node[below] at (-1,.12) {\(-1\)};
+ \node[below] at (1,.12) {\(1\)};
+ \node[teal,anchor=west] at (1.29,.52) {lift \(G\)};
+ \node[navy,anchor=west] at (1.29,1.0) {lift plus masked correction};
+ \draw[teal] (1.20,.52)--(.68,.77);
+ \draw[navy] (1.20,1.0)--(.82,1.02);
+\end{tikzpicture}
+\caption{A spatial slice at a fixed positive time. The correction vanishes
+at the two endpoints, so the fitted interior curve inherits the lift's
+boundary values. In space--time, the factor \(t\) also fixes the initial trace.}
+\label{fig:mask}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth, font=\small,
+ block/.style={draw=navy,rounded corners=2.5pt,fill=pale,align=center,
+               minimum height=1.04cm,text width=3.30cm}]
+ \node[block] (g) {Prescribed data\\lift \(G\)};
+ \node[block,right=8mm of g] (v) {Trial basis\\\(v_j(0)=0,\ \Bop v_j=0\)};
+ \node[block,right=8mm of v] (r) {Strong residual rows\\\(D_{\ell j}\), \(b_\ell\)};
+ \draw[->,navy,thick] (g)--(v);
+ \draw[->,navy,thick] (v)--(r);
+ \node[block,below=8mm of r] (s) {Scaled least squares\\\(u_h=G+\sum_j a_jv_j\)};
+ \node[block,below=8mm of v] (n) {Residual Gram test\\sampled to continuous};
+ \node[block,below=8mm of g] (e) {Parabolic stability\\continuous to solution error};
+ \draw[->,navy,thick] (r)--(s);
+ \draw[->,navy,thick] (s)--(n);
+ \draw[->,navy,thick] (n)--(e);
+\end{tikzpicture}
+\caption{The linear lifting and fitting steps. The last two boxes are requirements
+for a certified error estimate. A held-out residual is a numerical
+diagnostic when a continuous norm bound is unavailable.}
+\label{fig:method}
+\end{figure}\end{document}

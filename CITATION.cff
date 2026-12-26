@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this research software or benchmark data, please cite this repository and its companion article when published."
+title: "BRACE-PDE: Boundary-aware residual approximation with operator-adapted enrichment"
+type: software
+authors:
+  - family-names: Yao
+    given-names: Guangming
+    affiliation: Clarkson University
+version: 0.1.0
+keywords:
+  - parabolic PDEs
+  - high-dimensional PDEs
+  - boundary lifting
+  - resolvent enrichment
+  - residual minimization

@@ -1,0 +1,50 @@
+[
+  {
+    "d": 16,
+    "seed": 1114,
+    "n": 8192,
+    "nv": 8192,
+    "rank": 64,
+    "level": 1,
+    "pt": 6,
+    "slabs": 16,
+    "method": "repeated",
+    "operator_sampling": true,
+    "products": 8,
+    "product_degree": 3,
+    "validation_offset": 39001,
+    "product_shift_factor": 1.0
+  },
+  {
+    "d": 16,
+    "seed": 1214,
+    "n": 8192,
+    "nv": 8192,
+    "rank": 64,
+    "level": 1,
+    "pt": 6,
+    "slabs": 16,
+    "method": "repeated",
+    "operator_sampling": true,
+    "products": 8,
+    "product_degree": 3,
+    "validation_offset": 39001,
+    "product_shift_factor": 1.0
+  },
+  {
+    "d": 16,
+    "seed": 1314,
+    "n": 8192,
+    "nv": 8192,
+    "rank": 64,
+    "level": 1,
+    "pt": 6,
+    "slabs": 16,
+    "method": "repeated",
+    "operator_sampling": true,
+    "products": 8,
+    "product_degree": 3,
+    "validation_offset": 39001,
+    "product_shift_factor": 1.0
+  }
+]

@@ -1,0 +1,63 @@
+% Insert into the manuscript after defining the linear parabolic PDE and lift.
+\subsection{Operator-adapted boundary-aware approximation}
+Let $\mathcal L$ be the spatial operator, and let $G$ denote the boundary-aware
+lift constructed from the prescribed data. Writing $u=G+w$, we obtain
+\begin{equation}
+ w_t+\mathcal Lw=F,\qquad F=f-G_t-\mathcal LG,\qquad
+ w|_{\partial\Omega}=0,\qquad w(0)=u_0-G(0).
+\end{equation}
+The original space--time residual formulation is retained. Instead of using
+only the original structured trial functions, we construct an auxiliary
+space from the initial profile and lifted-source directions $h$.
+For each positive shift $\sigma$, define the normalized inverse action
+$R_\sigma=\sigma(\mathcal L+\sigma I)^{-1}$ on the homogeneous Dirichlet
+domain, wherever the shifted inverse exists. We form numerical
+approximations to $R_\sigma h$ and, for repeated actions, recursively to
+$R_\sigma^k h$ or $C_\sigma^{k-1}R_\sigma h$, where
+$C_\sigma=(\mathcal L-\sigma I)(\mathcal L+\sigma I)^{-1}$.
+For a suitable semigroup and shift, the power actions admit the representation
+\begin{equation}
+ R_\sigma^k h =
+ \frac{\sigma^k}{(k-1)!}\int_0^\infty s^{k-1}e^{-\sigma s}
+ e^{-s\mathcal L}h\,ds.
+\end{equation}
+The action provider may be sampled shifted least squares or, if the
+prescribed operator and data permit, an efficient factored numerical
+semigroup quadrature. These are different realizations of the same
+auxiliary-space principle. No interior reference solution values are
+used to construct these directions.
+ 
+Let $V$ and $D$ be the sampled values and independently evaluated
+operator actions of the candidate functions. Equilibrate the columns
+of the weighted graph matrix
+\[
+ \begin{bmatrix}W^{1/2}V\\ \eta W^{1/2}D\end{bmatrix},
+\]
+and retain a truncated singular subspace to obtain basis functions
+$\phi_j$ and their operator actions. With
+$w_h(x,t)=\sum_{j=1}^r a_j(t)\phi_j(x)$, the coefficients on each
+time slab $I_n$ are determined by the same local residual minimization
+as in the original method:
+\[
+ \min_{a\in\mathbb P_p(I_n)^r}
+ \sum_i \omega_i\int_{I_n}
+ \left|\sum_{j=1}^r
+ [a'_j(t)\phi_j(x_i)+a_j(t)\mathcal L\phi_j(x_i)]-F(x_i,t)\right|^2dt,
+\]
+subject to continuity across slabs and the lifted initial condition
+(or its projection for a nonsmooth nonzero correction).
+ 
+This construction changes the approximation space rather than replacing
+the boundary-aware residual solver. A single-action control, many-distinct-shift
+control, and repeated-action control distinguish the effect of enrichment
+from increased trial-space rank. A separate sampled Galerkin time-recovery
+control uses the same auxiliary basis. Independent validation reports
+both $\|u-u_h\|/\|u\|$ and $\|u-u_h\|/\|u-G\|$, as well as
+$\|u-G\|/\|u\|$ to detect a misleadingly accurate lift alone.
+ 
+The experiments use problem-dependent action providers, exploiting prescribed
+coefficient directions, separability, local interaction structure, or repeated
+blocks when available. Consequently, the tests establish effectiveness on
+these structured classes of linear parabolic equations, not a uniform
+dimension-independent error or complexity bound for arbitrary high-dimensional
+operators.

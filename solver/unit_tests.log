@@ -1,0 +1,48 @@
+test_data (test_benchmarks.Tests.test_data) ... ok
+test_mixture (test_benchmarks.Tests.test_mixture) ... ok
+test_pde_fd (test_benchmarks.Tests.test_pde_fd) ... ok
+test_pool_operator (test_benchmarks.Tests.test_pool_operator) ... ok
+test_time_solvers (test_benchmarks.Tests.test_time_solvers) ... ok
+test_traces (test_benchmarks.Tests.test_traces) ... ok
+test_cap_and_si_preservation (test_combined.CombinedTests.test_cap_and_si_preservation) ... ok
+test_duplicate_columns (test_combined.CombinedTests.test_duplicate_columns) ... ok
+test_empty_si_fallback (test_combined.CombinedTests.test_empty_si_fallback) ... ok
+test_existing_oa_equivalence (test_combined.CombinedTests.test_existing_oa_equivalence) ... ok
+test_si_empty_nonsmooth (test_combined.CombinedTests.test_si_empty_nonsmooth) ... ok
+test_single_slab_residual_nesting (test_combined.CombinedTests.test_single_slab_residual_nesting) ... ok
+test_union_nested_and_orthogonal (test_combined.CombinedTests.test_union_nested_and_orthogonal) ... ok
+test_fd_default_and_operator_only_change (test_v2.V2Tests.test_fd_default_and_operator_only_change) ... ok
+test_fd_study_and_overrides (test_v2.V2Tests.test_fd_study_and_overrides) ... ok
+test_legacy_defaults (test_v2.V2Tests.test_legacy_defaults) ... ok
+test_report_reclassifies_false_success_and_separates_fd (test_v2.V2Tests.test_report_reclassifies_false_success_and_separates_fd) ... ok
+test_sampling_override_does_not_collapse_sweep (test_v2.V2Tests.test_sampling_override_does_not_collapse_sweep) ... ok
+test_cheb_operator (test_resolvent.TestResolvent.test_cheb_operator) ... ok
+test_generic_auxiliary (test_resolvent.TestResolvent.test_generic_auxiliary) ... ok
+test_recovery (test_resolvent.TestResolvent.test_recovery) ... ok
+test_resolvent_defects (test_resolvent.TestResolvent.test_resolvent_defects) ... ok
+test_scalar_weights (test_resolvent.TestResolvent.test_scalar_weights) ... ok
+test_spectrum (test_resolvent.TestResolvent.test_spectrum) ... ok
+test_transport_sampling (test_resolvent.TestResolvent.test_transport_sampling) ... ok
+test_distribution (test_b7.TestB7.test_distribution) ... ok
+test_fft_gram_brute_force (test_b7.TestB7.test_fft_gram_brute_force) ... ok
+test_integral_moments (test_b7.TestB7.test_integral_moments) ... ok
+test_operator_and_trace (test_b7.TestB7.test_operator_and_trace) ... ok
+test_quadrature_operator_load (test_b7.TestB7.test_quadrature_operator_load) ... ok
+test_sampler (test_b7.TestB7.test_sampler) ... ok
+test_unchanged_reference_and_forcing (test_b7.TestB7.test_unchanged_reference_and_forcing) ... ok
+test_block_action (test_b8.Tests.test_block_action) ... ok
+test_boundary (test_b8.Tests.test_boundary) ... ok
+test_reference (test_b8.Tests.test_reference) ... ok
+test_sampling (test_b8.Tests.test_sampling) ... ok
+test_source_derivatives (test_b8.Tests.test_source_derivatives) ... ok
+test_direct_shift (test_weighted.WeightedTests.test_direct_shift) ... ok
+test_laplace_quadrature (test_weighted.WeightedTests.test_laplace_quadrature) ... ok
+test_pivot_root (test_weighted.WeightedTests.test_pivot_root) ... ok
+test_product_gram (test_weighted.WeightedTests.test_product_gram) ... ok
+test_stationary_covariance (test_weighted.WeightedTests.test_stationary_covariance) ... ok
+test_stationary_energy_identity (test_weighted.WeightedTests.test_stationary_energy_identity) ... ok
+
+----------------------------------------------------------------------
+Ran 43 tests in 35.508s
+
+OK

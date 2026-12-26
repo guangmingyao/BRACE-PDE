@@ -1,0 +1,1 @@
+{"benchmark": "B7", "d": 8, "seed": 414, "method": "raw-ridge-no-resolvent", "rank": 64, "validation": 4096, "time_nodes": 98, "relative_rms": 1.0000174530206618, "sample_ref_norm": 0.2034668857912931, "setup_and_query_or_recovery_wall": 1.5228046079998876, "setup_wall": 0.5411095909998949, "cpu": 1.3430277069999998, "status": "ok"}

@@ -1,0 +1,40 @@
+{
+  "counts": [
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024,
+    2048,
+    4096
+  ],
+  "repeats": 64,
+  "seed": 20261122,
+  "gram_order": 20,
+  "validation_order": 32,
+  "time_checks": 201,
+  "cells": 16,
+  "epsilon": 0.5,
+  "test": "smooth",
+  "time_degree": 2,
+  "space_degree": 3,
+  "M": 30,
+  "m": 31,
+  "target_failure_probability": 0.05,
+  "sufficient_gauss_leverage_count": 2650,
+  "cell_density_min": 0.0832156614053095,
+  "cell_density_max": 5.1571972320628765,
+  "reference_metrics": {
+    "validation_order": 32,
+    "time_checks": 201,
+    "continuous_residual": 0.3093045364431214,
+    "L2_spacetime_error": 0.005467891425603579,
+    "X_error_estimate": 0.036899757921138004,
+    "energy_bound": 0.7211880608782925,
+    "bound_ratio": 0.051165236812434144,
+    "max_spatial_rms_estimate": 0.009375409414814203,
+    "max_spatial_rms_time": 1.0
+  },
+  "numpy_version": "2.4.1"
+}

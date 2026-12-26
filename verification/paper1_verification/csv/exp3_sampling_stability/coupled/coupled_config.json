@@ -1,0 +1,24 @@
+{
+  "counts": [
+    128,
+    256,
+    512,
+    1024,
+    2048,
+    4096,
+    8192,
+    16384,
+    32768
+  ],
+  "repeats": 64,
+  "seed": 20261123,
+  "gram_order": 20,
+  "validation_order": 32,
+  "time_checks": 201,
+  "gram_tolerance": 0.5,
+  "residual_ratio_limit": 1.05,
+  "energy_error_ratio_limit": 1.1,
+  "pass_fraction": 0.95,
+  "numpy_version": "2.4.1",
+  "scipy_version": "1.17.0"
+}

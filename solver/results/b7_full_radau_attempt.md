@@ -1,0 +1,1 @@
+A direct B7 full-ridge projected Radau recovery was attempted with the script b7_full_control.py. The run did not return a completed result during this investigation and was interrupted. No error or elapsed timing from this run is used in the report. The completed full-ridge strong-residual control is separately recorded in b7_full_strong.csv.

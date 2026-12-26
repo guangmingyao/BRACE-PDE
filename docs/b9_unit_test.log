@@ -1,0 +1,11 @@
+test_data (test_b9.B9Tests.test_data) ... ok
+test_dictionary_actions (test_b9.B9Tests.test_dictionary_actions) ... ok
+test_ellipticity (test_b9.B9Tests.test_ellipticity) ... ok
+test_higher_product_degree_actions (test_b9.B9Tests.test_higher_product_degree_actions) ... ok
+test_mask_norm (test_b9.B9Tests.test_mask_norm) ... ok
+test_product_actions (test_b9.B9Tests.test_product_actions) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.793s
+
+OK

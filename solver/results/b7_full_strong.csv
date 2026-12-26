@@ -1,0 +1,7 @@
+benchmark,d,seed,method,rank,relative_rms,setup_recovery_wall,deterministic_assembly,status
+B7,8,314,raw-full-ridge-strong,105,1.19647332105219e-09,2.078854753000087,True,ok
+B7,8,414,raw-full-ridge-strong,105,1.1808920549972645e-09,2.078854753000087,True,ok
+B7,8,514,raw-full-ridge-strong,105,1.1918434152627648e-09,2.078854753000087,True,ok
+B7,100,314,raw-full-ridge-strong,125,1.282796277692606e-09,8.428302061000068,True,ok
+B7,100,414,raw-full-ridge-strong,125,1.2695062393148129e-09,8.428302061000068,True,ok
+B7,100,514,raw-full-ridge-strong,125,1.2700099277474076e-09,8.428302061000068,True,ok

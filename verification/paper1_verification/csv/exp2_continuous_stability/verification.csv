@@ -1,0 +1,16 @@
+test,check,error,tolerance,passed
+quadrature,normalized_polynomial_moment,1.0408340855860843e-17,1e-14,True
+quadrature,weight_sum,0.0,1e-14,True
+polynomial,manufactured_operator_finite_difference,3.550124638707075e-10,2e-07,True
+smooth,manufactured_operator_finite_difference,5.003526482028064e-10,2e-07,True
+basis,operator_columns_finite_difference,3.2806619643110935e-09,2e-07,True
+basis,gradient_columns_finite_difference,1.963123996695515e-09,2e-07,True
+polynomial,exact_coefficients,1.5543122344752192e-15,1e-12,True
+polynomial,weighted_rank_deficiency,0,0,True
+polynomial,exact_reproduction_residual,1.04696900684172e-15,1e-12,True
+polynomial,exact_reproduction_energy_error,4.1481826023349516e-16,1e-12,True
+basis,initial_and_lateral_correction_traces,0.0,0,True
+polynomial,tensor_vs_matrix_L2_error,1.2621290448711797e-17,1e-12,True
+polynomial,tensor_vs_matrix_residual,1.274129589758137e-17,1e-12,True
+smooth,tensor_vs_matrix_L2_error,8.673617379884035e-18,1e-12,True
+smooth,tensor_vs_matrix_residual,5.551115123125783e-17,1e-12,True

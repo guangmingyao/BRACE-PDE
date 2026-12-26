@@ -1,0 +1,38 @@
+{
+  "options": {
+    "study": "sample",
+    "benchmarks": [
+      8
+    ],
+    "dims": [
+      32,
+      50,
+      100
+    ],
+    "seeds": [
+      314
+    ],
+    "ranks": [
+      16,
+      32,
+      48,
+      64,
+      96,
+      128
+    ],
+    "points": 2048,
+    "validation": 4096,
+    "moment_nodes": 512,
+    "repeats": 3
+  },
+  "sha256": {
+    "stage2_controls.py": "303505e0082d0b34c8ce0119146f227eb73aa1a5ba451b005622a77f9c11710d",
+    "framework.py": "f87bdc4b36f93e13706ad5ab11f67d82ea02387b6b51e7b169e869134cf1186f",
+    "backends.py": "de6bbfcdcc6ca2563b9736dae6b46e9a54bc6c37c886a7e2dc8568a0354f13d0",
+    "run_combined.py": "762038b2f30c2e9049abba8abe877f612920281be70b61b46f138e009b738bed",
+    "benchmarks.py": "76f8cd7e8a5321a77448670c5c2bf8d4a5acbc7c8e8d909638aece0af567ab37",
+    "b6_reference.py": "f244213a209bef220d68ce2ac0cd63ba2afe9bdb84312cdd35c61287e9bfac9f",
+    "b7_solver.py": "842c404f71b73476ecf3c499a11a389a5f5e91fd0ad56586b27c7f5254eb4313",
+    "b8_data.py": "e9aeac49215b7605dba555c0cf5966cf961058dfa4204c768aab90707ea54be8"
+  }
+}

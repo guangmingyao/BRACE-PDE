@@ -1,0 +1,19 @@
+PASS: exp1_boundary_lifting/boundary_lifting.csv (21 rows) -- match within tolerance
+PASS: exp2_continuous_stability/continuous_stability.csv (12 rows) -- roundoff-level maximizing times
+PASS: exp2_continuous_stability/verification.csv (15 rows) -- match within tolerance
+PASS: exp3_sampling_stability/coupled/coupled_reference.csv (3 rows) -- match within tolerance
+PASS: exp3_sampling_stability/coupled/coupled_runs.csv (3456 rows) -- match within tolerance
+PASS: exp3_sampling_stability/coupled/coupled_summary.csv (54 rows) -- match within tolerance
+PASS: exp3_sampling_stability/coupled/coupled_thresholds.csv (6 rows) -- match within tolerance
+PASS: exp3_sampling_stability/coupled/coupled_verification.csv (69 rows) -- match within tolerance
+PASS: exp3_sampling_stability/fixed/sampling_runs.csv (2048 rows) -- match within tolerance
+PASS: exp3_sampling_stability/fixed/sampling_summary.csv (32 rows) -- match within tolerance
+PASS: exp3_sampling_stability/fixed/sampling_verification.csv (12 rows) -- match within tolerance
+PASS: exp4_degree_convergence/phs/experiment2_phs_checks.csv (9 rows) -- verification errors within recorded tolerances
+PASS: exp4_degree_convergence/phs/experiment2_phs_fits.csv (21 rows) -- match within tolerance
+PASS: exp4_degree_convergence/phs/experiment2_phs_quadrature.csv (6 rows) -- match within tolerance
+PASS: exp4_degree_convergence/phs/experiment2_phs_summary.csv (9 rows) -- match within tolerance
+PASS: exp4_degree_convergence/polynomial/experiment2_refinement.csv (21 rows) -- match within tolerance
+PASS: exp4_degree_convergence/polynomial/experiment2_refinement_checks.csv (8 rows) -- match within tolerance
+PASS: exp4_degree_convergence/polynomial/experiment2_refinement_quadrature.csv (21 rows) -- match within tolerance
+All archived CSV comparisons passed.

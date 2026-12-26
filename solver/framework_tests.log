@@ -1,0 +1,9 @@
+test_exact_recovery_and_projection_initial (test_framework.TestFramework.test_exact_recovery_and_projection_initial) ... ok
+test_graph_compression (test_framework.TestFramework.test_graph_compression) ... ok
+test_nonsmooth_axis_bank (test_framework.TestFramework.test_nonsmooth_axis_bank) ... ok
+test_scalar_shifted_power_and_cayley (test_framework.TestFramework.test_scalar_shifted_power_and_cayley) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.099s
+
+OK

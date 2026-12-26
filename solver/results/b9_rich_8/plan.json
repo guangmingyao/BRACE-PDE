@@ -1,0 +1,50 @@
+[
+  {
+    "d": 8,
+    "seed": 314,
+    "n": 4096,
+    "nv": 4096,
+    "rank": 64,
+    "level": 2,
+    "pt": 6,
+    "slabs": 16,
+    "method": "zero",
+    "operator_sampling": true
+  },
+  {
+    "d": 8,
+    "seed": 314,
+    "n": 4096,
+    "nv": 4096,
+    "rank": 64,
+    "level": 2,
+    "pt": 6,
+    "slabs": 16,
+    "method": "single",
+    "operator_sampling": true
+  },
+  {
+    "d": 8,
+    "seed": 314,
+    "n": 4096,
+    "nv": 4096,
+    "rank": 64,
+    "level": 2,
+    "pt": 6,
+    "slabs": 16,
+    "method": "repeated",
+    "operator_sampling": true
+  },
+  {
+    "d": 8,
+    "seed": 314,
+    "n": 4096,
+    "nv": 4096,
+    "rank": 64,
+    "level": 2,
+    "pt": 6,
+    "slabs": 16,
+    "method": "repeated-galerkin",
+    "operator_sampling": true
+  }
+]

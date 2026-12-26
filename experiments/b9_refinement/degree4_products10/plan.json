@@ -1,0 +1,17 @@
+[
+  {
+    "d": 8,
+    "seed": 1014,
+    "n": 8192,
+    "nv": 8192,
+    "rank": 128,
+    "level": 1,
+    "pt": 6,
+    "slabs": 16,
+    "method": "repeated",
+    "operator_sampling": true,
+    "products": 10,
+    "product_degree": 4,
+    "validation_offset": 19001
+  }
+]

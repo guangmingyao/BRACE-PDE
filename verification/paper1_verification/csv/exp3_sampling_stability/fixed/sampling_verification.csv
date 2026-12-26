@@ -1,0 +1,13 @@
+check,error,tolerance,passed
+reference_gram_vs_finer_quadrature,3.142755878204597e-14,1e-09,True
+refined_best_continuous_residual,5.563596667407536e-15,0.0001,True
+refined_best_L2_spacetime_error,9.51769159782824e-16,0.0001,True
+refined_best_X_error_estimate,1.5043771113592649e-15,0.0001,True
+fit_residual_from_independent_quadrature_vs_QR,9.43689570931383e-15,1e-08,True
+finite_grid_leverage_weights_have_constant_row_norm,2.4868995751603507e-14,1e-10,True
+finite_grid_importance_gram_expectation,1.5668641132944703e-15,1e-10,True
+finite_grid_mass_sum,0.0,1e-13,True
+trial_rank_defects,0,0,True
+best_to_fitted_residual_inequality,-2.0209825881689625e-05,1e-08,True
+quasi_optimal_residual_inequality,-0.01186297818477633,1e-08,True
+continuous_energy_inequality,-0.8528223152122367,1e-08,True

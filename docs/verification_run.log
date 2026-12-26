@@ -1,0 +1,80 @@
+Running unit tests
+test_distribution (test_b7.TestB7.test_distribution) ... ok
+test_fft_gram_brute_force (test_b7.TestB7.test_fft_gram_brute_force) ... ok
+test_integral_moments (test_b7.TestB7.test_integral_moments) ... ok
+test_operator_and_trace (test_b7.TestB7.test_operator_and_trace) ... ok
+test_quadrature_operator_load (test_b7.TestB7.test_quadrature_operator_load) ... ok
+test_sampler (test_b7.TestB7.test_sampler) ... ok
+test_unchanged_reference_and_forcing (test_b7.TestB7.test_unchanged_reference_and_forcing) ... ok
+test_block_action (test_b8.Tests.test_block_action) ... ok
+test_boundary (test_b8.Tests.test_boundary) ... ok
+test_reference (test_b8.Tests.test_reference) ... ok
+test_sampling (test_b8.Tests.test_sampling) ... ok
+test_source_derivatives (test_b8.Tests.test_source_derivatives) ... ok
+test_data (test_b9.B9Tests.test_data) ... ok
+test_dictionary_actions (test_b9.B9Tests.test_dictionary_actions) ... ok
+test_ellipticity (test_b9.B9Tests.test_ellipticity) ... ok
+test_higher_product_degree_actions (test_b9.B9Tests.test_higher_product_degree_actions) ... ok
+test_mask_norm (test_b9.B9Tests.test_mask_norm) ... ok
+test_product_actions (test_b9.B9Tests.test_product_actions) ... ok
+test_data (test_benchmarks.Tests.test_data) ... ok
+test_mixture (test_benchmarks.Tests.test_mixture) ... ok
+test_pde_fd (test_benchmarks.Tests.test_pde_fd) ... ok
+test_pool_operator (test_benchmarks.Tests.test_pool_operator) ... ok
+test_time_solvers (test_benchmarks.Tests.test_time_solvers) ... ok
+test_traces (test_benchmarks.Tests.test_traces) ... ok
+test_cap_and_si_preservation (test_combined.CombinedTests.test_cap_and_si_preservation) ... ok
+test_duplicate_columns (test_combined.CombinedTests.test_duplicate_columns) ... ok
+test_empty_si_fallback (test_combined.CombinedTests.test_empty_si_fallback) ... ok
+test_existing_oa_equivalence (test_combined.CombinedTests.test_existing_oa_equivalence) ... ok
+test_si_empty_nonsmooth (test_combined.CombinedTests.test_si_empty_nonsmooth) ... ok
+test_single_slab_residual_nesting (test_combined.CombinedTests.test_single_slab_residual_nesting) ... ok
+test_union_nested_and_orthogonal (test_combined.CombinedTests.test_union_nested_and_orthogonal) ... ok
+test_exact_recovery_and_projection_initial (test_framework.TestFramework.test_exact_recovery_and_projection_initial) ... ok
+test_graph_compression (test_framework.TestFramework.test_graph_compression) ... ok
+test_nonsmooth_axis_bank (test_framework.TestFramework.test_nonsmooth_axis_bank) ... ok
+test_scalar_shifted_power_and_cayley (test_framework.TestFramework.test_scalar_shifted_power_and_cayley) ... ok
+test_legacy_equivalence (test_legacy_extension8.LegacyExtensionTests.test_legacy_equivalence) ... ok
+test_cheb_operator (test_resolvent.TestResolvent.test_cheb_operator) ... ok
+test_generic_auxiliary (test_resolvent.TestResolvent.test_generic_auxiliary) ... ok
+test_recovery (test_resolvent.TestResolvent.test_recovery) ... ok
+test_resolvent_defects (test_resolvent.TestResolvent.test_resolvent_defects) ... ok
+test_scalar_weights (test_resolvent.TestResolvent.test_scalar_weights) ... ok
+test_spectrum (test_resolvent.TestResolvent.test_spectrum) ... ok
+test_transport_sampling (test_resolvent.TestResolvent.test_transport_sampling) ... ok
+test_fd_default_and_operator_only_change (test_v2.V2Tests.test_fd_default_and_operator_only_change) ... ok
+test_fd_study_and_overrides (test_v2.V2Tests.test_fd_study_and_overrides) ... ok
+test_legacy_defaults (test_v2.V2Tests.test_legacy_defaults) ... ok
+test_report_reclassifies_false_success_and_separates_fd (test_v2.V2Tests.test_report_reclassifies_false_success_and_separates_fd) ... ok
+test_sampling_override_does_not_collapse_sweep (test_v2.V2Tests.test_sampling_override_does_not_collapse_sweep) ... ok
+test_direct_shift (test_weighted.WeightedTests.test_direct_shift) ... ok
+test_laplace_quadrature (test_weighted.WeightedTests.test_laplace_quadrature) ... ok
+test_pivot_root (test_weighted.WeightedTests.test_pivot_root) ... ok
+test_product_gram (test_weighted.WeightedTests.test_product_gram) ... ok
+test_stationary_covariance (test_weighted.WeightedTests.test_stationary_covariance) ... ok
+test_stationary_energy_identity (test_weighted.WeightedTests.test_stationary_energy_identity) ... ok
+
+----------------------------------------------------------------------
+Ran 54 tests in 3.491s
+
+OK
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python /workspace/scratch/ba94e614c877/BRACE-PDE/verification/recheck_examples.py
+polynomial 0 0 0.17391230552779924
+polynomial 1 0 3.384416393106967e-16
+polynomial 2 3 4.463791252588947e-16
+polynomial 3 3 6.445462034590662e-16
+polynomial 2 5 1.3736428573985772e-15
+polynomial 2 7 7.570238609527242e-16
+smooth 0 0 0.6977093622904468
+smooth 1 0 0.6977093622904468
+smooth 2 3 0.03689975792113806
+smooth 3 3 0.03688335575807142
+smooth 2 5 0.002418356683596908
+smooth 2 7 9.731734310912078e-05
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python /workspace/scratch/ba94e614c877/BRACE-PDE/verification/recheck_b6_lift.py
+2 0.8171667645170317 1.0813719611655153 0.05766195362495258
+8 0.5129482146117064 1.8488077952700002 0.2376306994692714
+16 0.353718144231494 2.682257983174288 0.48812487502897894
+32 0.2423293937062304 3.964824777347919 0.9910225723020879
+50 0.19161142749381585 5.061147228122752 1.5110430445658836
+100 0.1341205991049933 7.31702299036816 2.6265332727538766

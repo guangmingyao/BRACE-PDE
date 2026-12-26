@@ -1,0 +1,86 @@
+[
+  {
+    "d": 8,
+    "seed": 314,
+    "n": 2048,
+    "nv": 4096,
+    "rank": 32,
+    "level": 1,
+    "pt": 6,
+    "slabs": 16,
+    "method": "raw",
+    "operator_sampling": false
+  },
+  {
+    "d": 8,
+    "seed": 314,
+    "n": 2048,
+    "nv": 4096,
+    "rank": 32,
+    "level": 1,
+    "pt": 6,
+    "slabs": 16,
+    "method": "zero",
+    "operator_sampling": false
+  },
+  {
+    "d": 8,
+    "seed": 314,
+    "n": 2048,
+    "nv": 4096,
+    "rank": 32,
+    "level": 1,
+    "pt": 6,
+    "slabs": 16,
+    "method": "single",
+    "operator_sampling": false
+  },
+  {
+    "d": 8,
+    "seed": 314,
+    "n": 2048,
+    "nv": 4096,
+    "rank": 32,
+    "level": 1,
+    "pt": 6,
+    "slabs": 16,
+    "method": "repeated",
+    "operator_sampling": false
+  },
+  {
+    "d": 8,
+    "seed": 314,
+    "n": 2048,
+    "nv": 4096,
+    "rank": 32,
+    "level": 1,
+    "pt": 6,
+    "slabs": 16,
+    "method": "repeated-value",
+    "operator_sampling": false
+  },
+  {
+    "d": 8,
+    "seed": 314,
+    "n": 2048,
+    "nv": 4096,
+    "rank": 32,
+    "level": 1,
+    "pt": 6,
+    "slabs": 16,
+    "method": "many-single",
+    "operator_sampling": false
+  },
+  {
+    "d": 8,
+    "seed": 314,
+    "n": 2048,
+    "nv": 4096,
+    "rank": 32,
+    "level": 1,
+    "pt": 6,
+    "slabs": 16,
+    "method": "repeated-galerkin",
+    "operator_sampling": false
+  }
+]

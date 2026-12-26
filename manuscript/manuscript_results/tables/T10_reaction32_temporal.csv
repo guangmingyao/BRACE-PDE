@@ -1,0 +1,3 @@
+d,case,seed,time_degree,slabs,status,relative_rms,setup_plus_recovery_seconds,peak_sampled_rss_mib
+32,reaction,42,6,16,ok,1.1332391146261828e-05,52.92868010001257,2272.80078125
+32,reaction,42,6,32,ok,2.1092591291199658e-07,53.272803500061855,2274.63671875
