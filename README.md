@@ -12,6 +12,31 @@ time-dependent coefficients by sequential strong residual minimization.
 The examples are intended to test a range of operators and solution
 structures, not to imply a general solution of the curse of dimensionality.
 
+## Citation
+
+If you use BRACE-PDE in your research, please cite:
+
+Guangming Yao (2026). *BRACE-PDE: Boundary-aware residual approximation with compressed operator-adapted enrichment 
+for high-dimensional parabolic equations*. arXiv:2612.43131.
+
+**Preprint:** https://arxiv.org/abs/2612.43131
+
+### BibTeX
+
+```bibtex
+@misc{yao2026bracepde,
+  author        = {Yao, Guangming},
+  title         = {{BRACE-PDE}: Boundary-aware residual
+                   approximation with compressed operator-adapted
+                   enrichment for high-dimensional parabolic equations},
+  year          = {2026},
+  eprint        = {2612.43131},
+  archivePrefix = {arXiv},
+  primaryClass  = {math.NA},
+  url           = {https://arxiv.org/abs/2612.43131}
+}
+```
+
 ## Quick start
 
 Use Python 3.12 (the archived environment is recorded in
@@ -158,15 +183,4 @@ These refinements cost additional setup time and do not replace the
 original numerical study. See [the refinement records and commands](experiments/b9_refinement/README.md). Recovery-only timings
 exclude construction costs and are not end-to-end speedup evidence.
 
-## Citation and license
 
-Use the GitHub citation metadata in `CITATION.cff` (provisional until a public
-release and published article are available). Add the actual repository URL,
-article citation and DOI after they exist. No DOI or publication is asserted.
-
-See [validation notes](docs/VALIDATION.md) for the tests performed on this snapshot.
-
-No open-source license has yet been granted. See `LICENSE_PENDING.md`.
-Review authorship, institutional ownership and rights to code/data before
-making the repository public, and choose the appropriate license. The archive
-is ready to commit to a private GitHub repository pending that review.
